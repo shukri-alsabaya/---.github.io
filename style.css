@@ -747,3 +747,63 @@ section {
         padding-bottom: 25px;
     }
 }
+/* ============================================================
+   عرض الصورة الشخصية كاملة (نسبة 3:4) بحجم أكبر وأنيق
+   ============================================================ */
+
+.about-image {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 330px !important;     /* عرض أكبر على الكمبيوتر */
+    height: auto !important;         /* إلغاء أي طول ثابت يسبب القص */
+    aspect-ratio: auto !important;   /* نترك النسبة حسب الصورة الأصلية */
+    margin: 0 auto 25px !important;
+    padding: 0 !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    border: 4px solid var(--primary, #f59e0b) !important;
+    background: #f1f5f9 !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15) !important;
+}
+
+.about-image img {
+    width: 100% !important;
+    height: auto !important;         /* الطول يتبع عرض الصورة تلقائياً */
+    max-height: none !important;
+    object-fit: contain !important;  /* ضمان عدم قص أي جزء من الصورة */
+    object-position: center !important;
+    display: block !important;
+    border-radius: 14px !important;
+}
+
+/* ============ على شاشة الجوال ============ */
+@media (max-width: 768px) {
+    .about-image {
+        max-width: 290px !important; /* تكبير واضح للصورة على الجوال */
+        width: 88% !important;
+    }
+
+    /* ضبط نصوص نبذة عني لتكون مريحة وأنيقة */
+    .about-content p {
+        font-size: 14.5px !important;
+        line-height: 1.7 !important;
+        text-align: justify !important;
+    }
+
+    .about-content .en,
+    .about-content span.en {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+        text-align: right !important;
+        direction: ltr !important;
+    }
+
+    /* زر واتساب أصغر حتى لا يغطي النص */
+    .whatsapp-float {
+        width: 46px !important;
+        height: 46px !important;
+        font-size: 21px !important;
+        bottom: 14px !important;
+        left: 14px !important;
+    }
+}
