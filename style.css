@@ -964,3 +964,141 @@ section {
         padding-bottom: 65px !important;
     }
 }
+/* ============================================================
+   الضبط النهائي للقائمة والفوتر واتجاه الأرقام
+   ============================================================ */
+
+/* 1. إزالة الشريط الأبيض السفلي مع الحفاظ على زر الواتساب كما هو */
+body {
+    padding-bottom: 0 !important;
+    background-color: #0f172a !important; /* يمنع ظهور أي شريط أبيض تحت الفوتر */
+}
+
+/* 2. الفوتر يملأ العرض والأسفل بشكل نظيف */
+.footer {
+    background: #0f172a !important;
+    color: #ffffff !important;
+    padding: 40px 0 25px !important;
+    margin: 0 !important;
+    width: 100% !important;
+}
+
+.footer-content {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 25px !important;
+    text-align: center !important;
+}
+
+.footer-col ul {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* 3. تصحيح اتجاه رقم الهاتف والإيميل داخل الفوتر */
+.footer-col ul li {
+    direction: ltr !important;
+    unicode-bidi: embed !important;
+    text-align: center !important;
+    font-size: 14px !important;
+    margin-bottom: 8px !important;
+    color: rgba(255, 255, 255, 0.75) !important;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1) !important;
+    padding-top: 18px !important;
+    margin-top: 15px !important;
+    text-align: center !important;
+    font-size: 13px !important;
+    color: rgba(255, 255, 255, 0.6) !important;
+}
+
+/* 4. ضبط قائمة الجوال (Navbar & Nav Links) */
+@media (max-width: 768px) {
+    .navbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: 64px !important;
+        background: #0f172a !important;
+        z-index: 9999 !important;
+        display: flex !important;
+        align-items: center !important;
+    }
+
+    .nav-container {
+        width: 100% !important;
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        padding: 0 18px !important;
+    }
+
+    /* إخفاء القائمة افتراضياً على الجوال */
+    .nav-links {
+        display: none !important;
+        position: fixed !important;
+        top: 64px !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: calc(100vh - 64px) !important;
+        overflow-y: auto !important;
+        background: #0f172a !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        padding: 10px 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        z-index: 9998 !important;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45) !important;
+        border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* ظهور القائمة فقط عند الضغط على زر ☰ */
+    .nav-links.active {
+        display: flex !important;
+    }
+
+    .nav-links li {
+        width: 100% !important;
+        text-align: center !important;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.07) !important;
+    }
+
+    .nav-links li:last-child {
+        border-bottom: none !important;
+    }
+
+    .nav-links li a {
+        display: block !important;
+        width: 100% !important;
+        padding: 14px 0 !important;
+        font-size: 16px !important;
+        color: #ffffff !important;
+    }
+
+    /* زر القائمة ☰ */
+    .menu-toggle {
+        display: block !important;
+        background: transparent !important;
+        border: none !important;
+        color: #ffffff !important;
+        font-size: 28px !important;
+        cursor: pointer !important;
+        padding: 5px 10px !important;
+    }
+
+    /* مسافة علوية للأقسام حتى لا يغطيها الشريط الثابت */
+    section {
+        scroll-margin-top: 64px !important;
+    }
+
+    /* زر الواتساب يبقى كما هو (بدون تغيير في حجمه أو مكانه) */
+}
