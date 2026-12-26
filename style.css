@@ -733,3 +733,17 @@ section {
         font-size: 26px;
     }
 }
+/* تصغير زر واتساب قليلاً وإبعاده عن النص */
+@media (max-width: 768px) {
+    .whatsapp-float {
+        width: 48px;
+        height: 48px;
+        font-size: 22px;
+        bottom: 12px;
+        left: 12px;
+    }
+    
+    .about-content {
+        padding-bottom: 25px;
+    }
+}
