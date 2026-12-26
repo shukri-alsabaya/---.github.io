@@ -807,3 +807,96 @@ section {
         left: 14px !important;
     }
 }
+/* ============================================================
+   الضبط النهائي لهوامش ونصوص قسم "نبذة عني" على الجوال
+   ============================================================ */
+
+/* 1. منع أي خروج أفقي وضمان هوامش آمنة للحاوية */
+html, body {
+    overflow-x: hidden !important;
+    max-width: 100% !important;
+}
+
+.container {
+    width: 100% !important;
+    max-width: 1140px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. ضبط محتوى نبذة عني */
+.about-content {
+    width: 100% !important;
+    box-sizing: border-box !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    text-align: right !important;
+}
+
+/* النص العربي */
+.about-content p {
+    font-size: 14.5px !important;
+    line-height: 1.8 !important;
+    color: #334155 !important;
+    margin: 0 0 14px 0 !important;
+    padding: 0 !important;
+    text-align: justify !important;   /* يوزع الأسطر بشكل مرتب بدون ملامسة الحواف */
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+}
+
+/* النص الإنجليزي المصاحب */
+.about-content .en,
+.about-content span.en {
+    display: block !important;
+    font-size: 11.5px !important;
+    line-height: 1.55 !important;
+    color: #64748b !important;
+    margin-top: 6px !important;
+    padding: 0 !important;
+    direction: ltr !important;
+    text-align: right !important;      /* يبدأ من اليمين بمحاذاة العربي */
+    font-weight: 500 !important;
+    overflow-wrap: break-word !important;
+}
+
+/* 3. ضبط إضافي لشاشة الجوال */
+@media (max-width: 768px) {
+    .about {
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+
+    .about-grid {
+        gap: 22px !important;
+    }
+
+    .about-image {
+        max-width: 285px !important;
+        width: 88% !important;
+    }
+
+    .about-content p {
+        font-size: 14px !important;
+        line-height: 1.75 !important;
+    }
+
+    .about-content .en,
+    .about-content span.en {
+        font-size: 11.5px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* العناوين والوسوم */
+    .about-content h4 {
+        font-size: 16.5px !important;
+    }
+
+    .expertise-list li {
+        font-size: 12.5px !important;
+        padding: 5px 12px !important;
+    }
+}
