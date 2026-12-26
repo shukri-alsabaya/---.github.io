@@ -900,3 +900,67 @@ html, body {
         padding: 5px 12px !important;
     }
 }
+/* ============================================================
+   اللمسات النهائية: توازن حجم الصورة + زر واتساب أنيق
+   ============================================================ */
+
+/* 1. منع أي قسم من الاختفاء تحت الشريط العلوي عند التنقل */
+section {
+    scroll-margin-top: 75px !important;
+}
+
+/* 2. توازن حجم الصورة الشخصية (كاملة وواضحة بدون مبالغة في الطول) */
+.about-image {
+    max-width: 240px !important;   /* على الكمبيوتر */
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 auto 20px !important;
+    border-radius: 18px !important;
+    border: 4px solid var(--primary, #f59e0b) !important;
+    overflow: hidden !important;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.14) !important;
+}
+
+.about-image img {
+    width: 100% !important;
+    height: auto !important;
+    object-fit: contain !important;
+    display: block !important;
+}
+
+/* 3. ضبط شاشة الجوال */
+@media (max-width: 768px) {
+    .about-image {
+        max-width: 220px !important; /* حجم مثالي يظهر الصورة كاملة ويتيح قراءة النص بجانبها/تحتها */
+    }
+
+    /* النصوص تحت الصورة */
+    .about-content p {
+        font-size: 14px !important;
+        line-height: 1.75 !important;
+        text-align: justify !important;
+    }
+
+    .about-content .en,
+    .about-content span.en {
+        font-size: 11.5px !important;
+        line-height: 1.5 !important;
+        text-align: right !important;
+        direction: ltr !important;
+    }
+
+    /* زر واتساب: أصغر وأقل تداخلاً مع النص */
+    .whatsapp-float {
+        width: 44px !important;
+        height: 44px !important;
+        font-size: 20px !important;
+        bottom: 12px !important;
+        left: 12px !important;
+        box-shadow: 0 4px 14px rgba(37, 211, 102, 0.45) !important;
+    }
+
+    /* مساحة سفلية تمنع الزر من إخفاء آخر سطر */
+    body {
+        padding-bottom: 65px !important;
+    }
+}
