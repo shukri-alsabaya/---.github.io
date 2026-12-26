@@ -861,3 +861,131 @@
     
 </body>
 </html>
+/* ============================================================
+   تحسينات نهائية: صورة بورتريه كاملة + ضبط النصوص للجوال
+   ============================================================ */
+
+/* 1. هوامش جانبية مريحة لكل المحتوى على الجوال */
+.container {
+    width: 100% !important;
+    max-width: 1140px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+    box-sizing: border-box !important;
+}
+
+/* 2. إطار الصورة الشخصية: نسبة 4:5 وعرض كامل بدون قص */
+.about-image {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 240px !important;
+    aspect-ratio: 4 / 5 !important;
+    height: auto !important;
+    margin: 0 auto 25px !important;
+    border-radius: 18px !important;
+    overflow: hidden !important;
+    border: 4px solid var(--primary, #f59e0b) !important;
+    background: #f1f5f9 !important;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.14) !important;
+    padding: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.about-image img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain !important; /* يعرض الوجه كاملاً دون قص */
+    object-position: center !important;
+    display: block !important;
+    border-radius: 14px !important;
+}
+
+/* 3. ضبط نصوص "نبذة عني" لتكون أنيقة ومتناسقة */
+.about-content {
+    width: 100% !important;
+    text-align: right !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.about-content p {
+    font-size: 15px !important;
+    line-height: 1.75 !important;
+    color: #334155 !important;
+    margin-bottom: 14px !important;
+    text-align: justify !important;
+    overflow-wrap: break-word !important;
+}
+
+/* النص الإنجليزي المصاحب: أصغر وأوضح */
+.about-content .en,
+.about-content span.en {
+    display: block !important;
+    font-size: 12.5px !important;
+    line-height: 1.55 !important;
+    color: #64748b !important;
+    margin-top: 6px !important;
+    direction: ltr !important;
+    text-align: right !important;
+    font-weight: 500 !important;
+    opacity: 0.9 !important;
+}
+
+.about-content h4 {
+    font-size: 17px !important;
+    margin-top: 22px !important;
+    margin-bottom: 10px !important;
+}
+
+.about-content h4 .en {
+    font-size: 12px !important;
+}
+
+.expertise-list {
+    gap: 8px !important;
+    margin-top: 12px !important;
+}
+
+.expertise-list li {
+    font-size: 13px !important;
+    padding: 6px 14px !important;
+}
+
+/* 4. خصائص شاشة الجوال */
+@media (max-width: 768px) {
+    section {
+        padding: 45px 0 !important;
+    }
+
+    .about {
+        padding: 45px 0 75px !important;
+    }
+
+    .about-image {
+        max-width: 210px !important;
+    }
+
+    .about-content p {
+        font-size: 14.5px !important;
+        line-height: 1.7 !important;
+    }
+
+    .about-content .en,
+    .about-content span.en {
+        font-size: 12px !important;
+        line-height: 1.5 !important;
+    }
+
+    /* زر واتساب أصغر ولا يغطي النص */
+    .whatsapp-float {
+        width: 46px !important;
+        height: 46px !important;
+        font-size: 21px !important;
+        bottom: 14px !important;
+        left: 14px !important;
+    }
+}
