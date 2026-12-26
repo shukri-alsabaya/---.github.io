@@ -1102,3 +1102,79 @@ body {
 
     /* زر الواتساب يبقى كما هو (بدون تغيير في حجمه أو مكانه) */
 }
+/* ============================================================
+   إصلاح وضوح الكتابة أسفل الصورة + إزالة الشريط الأبيض
+   ============================================================ */
+
+/* 1. خلفية الصفحة الخارجية كحلية (تمنع الشريط الأبيض عند السحب) */
+html {
+    background-color: #0f172a !important;
+}
+
+/* 2. خلفية المحتوى بيضاء لتعود الكتابة الداكنة واضحة */
+body {
+    background-color: #ffffff !important;
+    padding-bottom: 0 !important;
+}
+
+/* 3. قسم "نبذة عني" بخلفية بيضاء وكتابة واضحة */
+.about {
+    background-color: #ffffff !important;
+    padding: 45px 0 85px !important;
+}
+
+.about-content {
+    background: transparent !important;
+}
+
+.about-content p {
+    color: #1e293b !important;      /* كحلي داكن واضح جداً */
+    font-size: 14.5px !important;
+    line-height: 1.75 !important;
+    text-align: justify !important;
+}
+
+.about-content .en,
+.about-content span.en {
+    color: #475569 !important;      /* رمادي داكن واضح للقراءة */
+    font-size: 12px !important;
+    line-height: 1.55 !important;
+    display: block !important;
+    direction: ltr !important;
+    text-align: right !important;
+    margin-top: 6px !important;
+}
+
+.about-content h4 {
+    color: #0f172a !important;
+    font-size: 16.5px !important;
+}
+
+.expertise-list li {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+    border: 1px solid #cbd5e1 !important;
+    font-size: 13px !important;
+    padding: 6px 14px !important;
+}
+
+/* 4. ضمان بقاء باقي الأقسام الفاتحة واضحة */
+.services,
+.portfolio,
+.projects-section,
+.contact {
+    background-color: #f8fafc !important;
+}
+
+.service-card,
+.project-card,
+.contact-form {
+    background-color: #ffffff !important;
+    color: #1e293b !important;
+}
+
+.service-card p,
+.project-info p,
+.contact-info p {
+    color: #334155 !important;
+}
